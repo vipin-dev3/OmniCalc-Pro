@@ -11,7 +11,7 @@ import { ConverterMode } from './components/modes/ConverterMode';
 import { FinancialMode } from './components/modes/FinancialMode';
 import { GraphingMode } from './components/modes/GraphingMode';
 import { useHistory } from './context/HistoryContext';
-import { Github, Activity, Terminal } from 'lucide-react';
+import { Github } from 'lucide-react';
 
 export const AppContent: React.FC = () => {
   const [currentMode, setCurrentMode] = useState<CalculatorMode>('scientific');
@@ -99,7 +99,7 @@ export const AppContent: React.FC = () => {
             OmniCalc Pro
           </span>
           <span>•</span>
-          <span className="hidden sm:inline">IEEE-754 • BigInt64 • MathJS v14</span>
+          <span className="hidden sm:inline">IEEE-754 • BigInt64 • MathJS v15</span>
           <span className="hidden md:inline">• 44.1kHz WebAudio Click</span>
         </div>
 

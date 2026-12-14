@@ -26,8 +26,8 @@ const MODES: ModeItem[] = [
 
 export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onModeChange }) => {
   return (
-    <nav className="w-full max-w-4xl mx-auto px-4 my-2">
-      <div className="flex items-center justify-start sm:justify-center gap-1.5 p-1.5 rounded-2xl machined-dock overflow-x-auto scrollbar-none">
+    <nav className="w-full max-w-5xl mx-auto px-4 my-2">
+      <div className="flex items-center justify-start md:justify-center gap-1.5 p-1.5 rounded-2xl machined-dock overflow-x-auto scrollbar-none">
         {MODES.map((mode) => {
           const Icon = mode.icon;
           const isActive = currentMode === mode.id;
@@ -61,7 +61,7 @@ export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onM
                 </span>
                 <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[var(--accent-primary)]' : ''}`} />
                 <span>{mode.label}</span>
-                <span className="text-[9px] opacity-60 font-normal hidden lg:inline ml-0.5">
+                <span className="text-[9px] opacity-60 font-normal hidden xl:inline ml-0.5">
                   ({mode.hotkey.replace('Alt+', '⌥')})
                 </span>
               </span>

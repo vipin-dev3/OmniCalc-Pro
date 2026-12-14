@@ -78,7 +78,10 @@ export const KeypadButton: React.FC<KeypadButtonProps> = ({
     >
       {/* Secondary engraved label (e.g. sin⁻¹ or 2nd function) */}
       {secondaryLabel && (
-        <span className="text-[9px] md:text-[10px] font-mono leading-none tracking-tight opacity-75 text-[var(--accent-primary)] mb-0.5 select-none">
+        <span
+          aria-hidden="true"
+          className="text-[9px] md:text-[10px] font-mono leading-none tracking-tight opacity-75 text-[var(--accent-primary)] mb-0.5 select-none"
+        >
           {secondaryLabel}
         </span>
       )}
@@ -102,7 +105,10 @@ export const KeypadButton: React.FC<KeypadButtonProps> = ({
 
       {/* Subtle hotkey indicator */}
       {hotkey && (
-        <span className="absolute bottom-1 right-1.5 text-[8px] font-mono text-[var(--text-muted)] opacity-0 group-hover:opacity-80 transition-opacity">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-1 right-1.5 text-[8px] font-mono text-[var(--text-muted)] opacity-0 group-hover:opacity-80 transition-opacity"
+        >
           {hotkey}
         </span>
       )}

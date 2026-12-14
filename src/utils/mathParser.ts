@@ -81,12 +81,12 @@ export function sanitizeExpression(expr: string): string {
     .replace(/%/g, '*(1/100)')
     .replace(/mod/gi, ' mod ');
 
-  // Handle implicit multiplication like 2pi, 3(4), (2)(3)
+  // Handle implicit multiplication like 2pi, 3(4), (2)(3) without breaking log10(x) or log2(x)
   sanitized = sanitized
-    .replace(/(\d)(\()/g, '$1*(')
+    .replace(/(^|[^a-zA-Z0-9_.])(\d+(?:\.\d+)?)\(/g, '$1$2*(')
     .replace(/(\))(\d)/g, '$1*$2')
     .replace(/(\))(\()/g, '$1*(')
-    .replace(/(\d)(pi|phi|e\b)/g, '$1*$2');
+    .replace(/(^|[^a-zA-Z0-9_.])(\d+(?:\.\d+)?)(pi|phi|e\b)/g, '$1$2*$3');
 
   return sanitized;
 }
@@ -94,7 +94,7 @@ export function sanitizeExpression(expr: string): string {
 export interface EvaluationResult {
   success: boolean;
   value: string;
-  raw?: number | any;
+  raw?: unknown;
   error?: string;
 }
 
@@ -139,14 +139,15 @@ export function evaluateExpression(expr: string, angleUnit: AngleUnit = 'deg'): 
     // Clean up precision
     const formatted = formatNumber(num);
     return { success: true, value: formatted, raw: num };
-  } catch (err: any) {
+  } catch (err: unknown) {
     let msg = 'Syntax error';
-    if (err?.message) {
-      if (err.message.includes('Undefined') || err.message.includes('Domain error')) {
-        msg = err.message;
-      } else if (err.message.includes('Unexpected type of argument') || err.message.includes('Parenthesis') || err.message.includes('Unexpected end')) {
+    const errMsg = err instanceof Error ? err.message : '';
+    if (errMsg) {
+      if (errMsg.includes('Undefined') || errMsg.includes('Domain error')) {
+        msg = errMsg;
+      } else if (errMsg.includes('Unexpected type of argument') || errMsg.includes('Parenthesis') || errMsg.includes('Unexpected end')) {
         msg = 'Invalid syntax';
-      } else if (err.message.includes('division by zero')) {
+      } else if (errMsg.includes('division by zero')) {
         msg = 'Division by zero';
       }
     }

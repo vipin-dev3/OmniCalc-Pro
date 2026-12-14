@@ -91,8 +91,8 @@ export const GraphingMode: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = canvas.clientWidth || canvas.width;
+    const height = canvas.clientHeight || canvas.height;
 
     // Background color matching recessed instrument screen
     ctx.fillStyle = '#06080d';
@@ -266,7 +266,7 @@ export const GraphingMode: React.FC = () => {
 
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.scale(dpr, dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       drawGraph();
     };
