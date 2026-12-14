@@ -60,7 +60,7 @@ flowchart TB
 
 ## Quick Start (< 60 Seconds)
 
-**Prerequisites:** Node.js `>= 20` and `npm`.
+**Prerequisites:** Node.js `>= 22.12` and `npm`.
 
 ```bash
 git clone https://github.com/vipin-dev3/OmniCalc-Pro.git
@@ -162,7 +162,7 @@ OmniCalc-Pro/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/         # Bug report and feature request templates
 │   ├── workflows/
-│   │   ├── ci.yml              # Multi-OS (Ubuntu/macOS/Windows) × Node 20/22 CI + npm audit
+│   │   ├── ci.yml              # Multi-OS (Ubuntu/macOS/Windows) × Node 22/24 CI + npm audit
 │   │   ├── deploy-hf.yml       # Automated dist/ upload to Hugging Face Spaces
 │   │   └── release.yml         # Tag-triggered GitHub Release archive builder
 │   ├── PULL_REQUEST_TEMPLATE.md

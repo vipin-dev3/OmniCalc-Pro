@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Persistent calculation paper tape drawer with search, mode filters, click-to-recall, and CSV/JSON export.
 - Synthesized Web Audio API mechanical keyclick feedback and full physical keyboard shortcuts.
 - Automated Vitest unit & component test suite with `@vitest/coverage-v8` reporting.
-- Cross-platform GitHub Actions CI matrix (Ubuntu, macOS, Windows × Node 20/22), `npm audit` vulnerability scan, Dependabot, release workflow, and Hugging Face Spaces deployment workflow.
+- Cross-platform GitHub Actions CI matrix (Ubuntu, macOS, Windows × Node 22/24), `npm audit` vulnerability scan, Dependabot, release workflow, and Hugging Face Spaces deployment workflow.
 - Reproducible Playwright screenshot generator script in `docs/capture-screenshots.mjs`.
 
 ### Fixed
