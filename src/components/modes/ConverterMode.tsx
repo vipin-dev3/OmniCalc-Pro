@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { UnitCategory, UnitDefinition, CurrencyRate } from '../../types/converter';
-import { ArrowLeftRight, Copy, Edit3, RotateCcw, Check, Sliders, ArrowRight, RefreshCw, Radio } from 'lucide-react';
+import { ArrowLeftRight, Copy, Edit3, RotateCcw, Check, RefreshCw } from 'lucide-react';
 import { copyTextToClipboard } from '../../utils/exportHelper';
 import { useToast } from '../../context/ToastContext';
 import { useHistory } from '../../context/HistoryContext';
@@ -107,7 +107,7 @@ export const ConverterMode: React.FC = () => {
   const [lastUpdated, setLastUpdated] = useState<string | null>(getLastLiveUpdateTimestamp);
 
   // Sync with live real-time market exchange rates
-  const handleSyncLiveRates = async (showFeedback = true) => {
+  const handleSyncLiveRates = React.useCallback(async (showFeedback = true) => {
     setIsSyncing(true);
     try {
       const result = await fetchLiveExchangeRates(currencyRates);
@@ -130,16 +130,27 @@ export const ConverterMode: React.FC = () => {
     } finally {
       setIsSyncing(false);
     }
-  };
+  }, [currencyRates, showToast]);
 
-  // Auto-fetch fresh rates on mount if never updated or older than 12 hours
+  // Auto-fetch fresh rates on mount if never updated
   useEffect(() => {
-    if (category === 'currency') {
-      const last = getLastLiveUpdateTimestamp();
-      if (!last) {
-        handleSyncLiveRates(false);
-      }
+    if (category !== 'currency' || getLastLiveUpdateTimestamp()) {
+      return;
     }
+
+    let cancelled = false;
+    (async () => {
+      const result = await fetchLiveExchangeRates(DEFAULT_CURRENCY_RATES);
+      if (!cancelled && result.success && result.rates) {
+        setCurrencyRates(result.rates);
+        setTempRates(result.rates);
+        setLastUpdated(result.timestamp || new Date().toUTCString());
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [category]);
 
   // Update default units when category changes

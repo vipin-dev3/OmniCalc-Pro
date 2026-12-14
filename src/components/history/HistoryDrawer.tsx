@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Trash2, Download, Search, FileSpreadsheet, FileCode, History as HistoryIcon, ScrollText } from 'lucide-react';
+import { X, Trash2, Search, FileSpreadsheet, FileCode, ScrollText } from 'lucide-react';
 import { useHistory } from '../../context/HistoryContext';
 import { HistoryItem } from './HistoryItem';
 import { exportHistoryAsCSV, exportHistoryAsJSON } from '../../utils/exportHelper';

@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { DisplayScreen } from '../common/DisplayScreen';
 import { KeypadButton } from '../common/KeypadButton';
 import { evaluateExpression, formatNumber } from '../../utils/mathParser';
 import { useHistory } from '../../context/HistoryContext';
 import { useToast } from '../../context/ToastContext';
 import { AngleUnit } from '../../types/calculator';
-import { Delete, RotateCcw, Cpu } from 'lucide-react';
+import { Delete } from 'lucide-react';
 
 export const ScientificMode: React.FC = () => {
   const { addHistory, recallTarget } = useHistory();
@@ -14,39 +14,31 @@ export const ScientificMode: React.FC = () => {
   const [expression, setExpression] = useState<string>('');
   const [cursorPos, setCursorPos] = useState<number>(0);
   const [finalResult, setFinalResult] = useState<string>('');
-  const [previewResult, setPreviewResult] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [angleUnit, setAngleUnit] = useState<AngleUnit>('deg');
   const [isSecond, setIsSecond] = useState<boolean>(false);
   const [isHyperbolic, setIsHyperbolic] = useState<boolean>(false);
   const [memory, setMemory] = useState<number>(0);
+  const [handledRecallId, setHandledRecallId] = useState<number | null>(null);
 
-  // Live evaluation preview
-  useEffect(() => {
-    if (!expression.trim()) {
-      setPreviewResult('');
-      setError(null);
-      return;
-    }
-
+  // Live evaluation preview derived from expression and angleUnit
+  const previewResult = useMemo(() => {
+    if (!expression.trim()) return '';
     const res = evaluateExpression(expression, angleUnit);
     if (res.success && res.value !== expression) {
-      setPreviewResult(res.value);
-      setError(null);
-    } else {
-      setPreviewResult('');
+      return res.value;
     }
+    return '';
   }, [expression, angleUnit]);
 
-  // Handle recall from history drawer
-  useEffect(() => {
-    if (recallTarget) {
-      setExpression(recallTarget.text);
-      setCursorPos(recallTarget.text.length);
-      setFinalResult('');
-      setError(null);
-    }
-  }, [recallTarget]);
+  // Sync expression when a new item is recalled from history drawer
+  if (recallTarget && recallTarget.id !== handledRecallId) {
+    setHandledRecallId(recallTarget.id);
+    setExpression(recallTarget.text);
+    setCursorPos(recallTarget.text.length);
+    setFinalResult('');
+    setError(null);
+  }
 
   // Insert string at current cursor position
   const insertText = useCallback((text: string) => {
@@ -78,7 +70,6 @@ export const ScientificMode: React.FC = () => {
     setExpression('');
     setCursorPos(0);
     setFinalResult('');
-    setPreviewResult('');
     setError(null);
   }, []);
 
@@ -170,8 +161,6 @@ export const ScientificMode: React.FC = () => {
           onToggleAngleUnit={() => setAngleUnit((prev) => (prev === 'deg' ? 'rad' : 'deg'))}
           hasMemory={memory !== 0}
           onCursorMove={setCursorPos}
-          onClear={handleClear}
-          onBackspace={handleBackspace}
         />
 
         {/* Function Modifiers & Memory Register Ribbon */}

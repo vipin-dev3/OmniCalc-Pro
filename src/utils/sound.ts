@@ -8,7 +8,8 @@ class SoundSynthesizer {
 
   private initContext() {
     if (!this.ctx && typeof window !== 'undefined') {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const win = window as unknown as { webkitAudioContext?: typeof AudioContext };
+      const AudioCtx = window.AudioContext || win.webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
       }
@@ -98,7 +99,9 @@ class SoundSynthesizer {
 
       osc.start(t);
       osc.stop(t + 0.12);
-    } catch {}
+    } catch {
+      // Audio autoplay policy or device without audio
+    }
   }
 }
 

@@ -128,14 +128,14 @@ export async function fetchLiveExchangeRates(
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     return processRatesData(data);
-  } catch (err1) {
+  } catch {
     // Attempt 2: Fallback API
     try {
       const fallbackResponse = await fetch(fallbackApi, { cache: 'no-cache' });
       if (!fallbackResponse.ok) throw new Error(`Fallback HTTP ${fallbackResponse.status}`);
       const fallbackData = await fallbackResponse.json();
       return processRatesData(fallbackData);
-    } catch (err2) {
+    } catch {
       return {
         success: false,
         error: 'Unable to reach currency server. Using locally saved rates.',

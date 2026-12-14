@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Palette, Volume2, VolumeX, History, Keyboard, Check, SlidersHorizontal, Terminal } from 'lucide-react';
+import { Palette, Volume2, VolumeX, History, Keyboard, Check } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useSound } from '../../context/SoundContext';
 import { useHistory } from '../../context/HistoryContext';
-import { ThemeType } from '../../types/calculator';
 
 interface HeaderProps {
   onOpenShortcuts: () => void;

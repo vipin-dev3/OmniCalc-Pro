@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Copy, ChevronLeft, ChevronRight, RotateCcw, AlertCircle, Check } from 'lucide-react';
+import { Copy, ChevronLeft, ChevronRight, AlertCircle, Check } from 'lucide-react';
 import { copyTextToClipboard } from '../../utils/exportHelper';
 import { useToast } from '../../context/ToastContext';
 import { AngleUnit } from '../../types/calculator';
@@ -14,8 +14,6 @@ interface DisplayScreenProps {
   onToggleAngleUnit?: () => void;
   hasMemory?: boolean;
   onCursorMove: (newPosition: number) => void;
-  onClear: () => void;
-  onBackspace: () => void;
 }
 
 export const DisplayScreen: React.FC<DisplayScreenProps> = ({
@@ -28,8 +26,6 @@ export const DisplayScreen: React.FC<DisplayScreenProps> = ({
   onToggleAngleUnit,
   hasMemory = false,
   onCursorMove,
-  onClear,
-  onBackspace,
 }) => {
   const { showToast } = useToast();
   const containerRef = useRef<HTMLDivElement>(null);

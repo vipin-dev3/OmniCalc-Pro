@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { FinanceTab, CompoundingFrequency } from '../../types/finance';
+import { FinanceTab } from '../../types/finance';
 import { formatCurrency, getCurrencySymbol, FINANCIAL_CURRENCIES } from '../../utils/formatters';
 import {
   AreaChart,
@@ -14,10 +14,8 @@ import {
   Legend,
 } from 'recharts';
 import { Landmark, TrendingUp, Users, ChevronDown, ChevronUp, Coins } from 'lucide-react';
-import { useHistory } from '../../context/HistoryContext';
 
 export const FinancialMode: React.FC = () => {
-  const { addHistory } = useHistory();
   const [activeTab, setActiveTab] = useState<FinanceTab>('loan');
   const [showAmortization, setShowAmortization] = useState<boolean>(false);
 
@@ -42,12 +40,10 @@ export const FinancialMode: React.FC = () => {
     const r = Math.max(0, loanRate) / 100 / 12; // monthly rate
     const n = Math.max(1, loanYears * 12); // total months
 
-    let emi = 0;
-    if (r === 0) {
-      emi = p / n;
-    } else {
-      emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    }
+    const emi =
+      r === 0
+        ? p / n
+        : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
 
     const totalPayment = emi * n;
     const totalInterest = Math.max(0, totalPayment - p);
@@ -87,16 +83,8 @@ export const FinancialMode: React.FC = () => {
   const [monthlyContribution, setMonthlyContribution] = useState<number>(500);
   const [investmentRate, setInvestmentRate] = useState<number>(8);
   const [investmentYears, setInvestmentYears] = useState<number>(20);
-  const [compoundFreq, setCompoundFreq] = useState<CompoundingFrequency>('monthly');
 
   const investmentResults = useMemo(() => {
-    const freqMap: Record<CompoundingFrequency, number> = {
-      annually: 1,
-      'semi-annually': 2,
-      quarterly: 4,
-      monthly: 12,
-    };
-    const n = freqMap[compoundFreq];
     const r = investmentRate / 100;
     const t = investmentYears;
 
@@ -132,7 +120,7 @@ export const FinancialMode: React.FC = () => {
       totalInterest: Math.max(0, currentBalance - totalDeposited),
       yearlyData,
     };
-  }, [initDeposit, monthlyContribution, investmentRate, investmentYears, compoundFreq]);
+  }, [initDeposit, monthlyContribution, investmentRate, investmentYears]);
 
   // ================= Tip Splitter State =================
   const [billAmount, setBillAmount] = useState<number>(120);

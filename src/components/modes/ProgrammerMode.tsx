@@ -12,13 +12,13 @@ import {
 } from '../../utils/bitwiseHelper';
 import { useHistory } from '../../context/HistoryContext';
 import { useToast } from '../../context/ToastContext';
-import { Copy, Delete, RotateCcw, Binary, Check } from 'lucide-react';
+import { Copy, Delete, Check } from 'lucide-react';
 import { copyTextToClipboard } from '../../utils/exportHelper';
 
 type PendingOp = 'AND' | 'OR' | 'XOR' | 'NAND' | 'NOR' | 'SHL' | 'SHR' | 'ROL' | 'ROR' | null;
 
 export const ProgrammerMode: React.FC = () => {
-  const { addHistory, recallTarget } = useHistory();
+  const { addHistory } = useHistory();
   const { showToast } = useToast();
 
   const [currentVal, setCurrentVal] = useState<bigint>(0n);
@@ -66,14 +66,17 @@ export const ProgrammerMode: React.FC = () => {
   };
 
   // Handle digit / char entry
-  const handleInputChar = (char: string) => {
-    let nextStr = inputBuffer === '0' ? char : inputBuffer + char;
-    const parsed = parseFromBase(nextStr, activeBase, wordSize);
-    setCurrentVal(parsed);
-    setInputBuffer(nextStr);
-  };
+  const handleInputChar = useCallback(
+    (char: string) => {
+      const nextStr = inputBuffer === '0' ? char : inputBuffer + char;
+      const parsed = parseFromBase(nextStr, activeBase, wordSize);
+      setCurrentVal(parsed);
+      setInputBuffer(nextStr);
+    },
+    [inputBuffer, activeBase, wordSize]
+  );
 
-  const handleBackspace = () => {
+  const handleBackspace = useCallback(() => {
     if (inputBuffer.length <= 1) {
       setInputBuffer('0');
       setCurrentVal(0n);
@@ -83,14 +86,14 @@ export const ProgrammerMode: React.FC = () => {
       const parsed = parseFromBase(nextStr, activeBase, wordSize);
       setCurrentVal(parsed);
     }
-  };
+  }, [inputBuffer, activeBase, wordSize]);
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     setInputBuffer('0');
     setCurrentVal(0n);
     setStoredVal(null);
     setPendingOp(null);
-  };
+  }, []);
 
   // Set bitwise operation
   const handleOp = (op: PendingOp) => {
@@ -101,7 +104,7 @@ export const ProgrammerMode: React.FC = () => {
   };
 
   // Execute pending bitwise operation
-  const handleEquals = () => {
+  const handleEquals = useCallback(() => {
     if (pendingOp && storedVal !== null) {
       const result = performBitwiseOp(pendingOp, storedVal, currentVal, wordSize);
       updateCurrentValue(result);
@@ -109,7 +112,7 @@ export const ProgrammerMode: React.FC = () => {
       setStoredVal(null);
       setPendingOp(null);
     }
-  };
+  }, [pendingOp, storedVal, currentVal, wordSize, updateCurrentValue, addHistory]);
 
   // Bit toggle
   const handleBitToggle = (bitIndex: number) => {
@@ -177,7 +180,7 @@ export const ProgrammerMode: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeBase, currentVal, inputBuffer]);
+  }, [activeBase, handleInputChar, handleBackspace, handleClear, handleEquals]);
 
   // Check if digit button should be enabled in active base
   const isDigitEnabled = (char: string) => {
