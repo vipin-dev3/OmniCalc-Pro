@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- Removed `.github/workflows/deploy-hf.yml` and Hugging Face Space references after decommissioning the Space.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

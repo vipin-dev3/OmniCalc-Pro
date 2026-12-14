@@ -1,14 +1,11 @@
 # OmniCalc Pro
 
 [![CI](https://github.com/vipin-dev3/OmniCalc-Pro/actions/workflows/ci.yml/badge.svg)](https://github.com/vipin-dev3/OmniCalc-Pro/actions/workflows/ci.yml)
-[![Hugging Face Space](https://img.shields.io/badge/🤗%20Space-OmniCalc%20Pro-f59e0b)](https://huggingface.co/spaces/vipin-dev7/OmniCalc-Pro)
 [![License: MIT](https://img.shields.io/github/license/vipin-dev3/OmniCalc-Pro)](./LICENSE)
 
 **A multi-mode precision web computational workbench combining Scientific, 64-bit Programmer, Metrology & Live FX, Financial/EMI, and 2D Canvas Graphing calculators in one tactile interface.**
 
 Engineers, developers, and students routinely bounce between a desktop scientific calculator, a programmer bit-mask tool, a unit/currency converter, a loan amortizer, and a function plotter. **OmniCalc Pro** unifies all five workflows into a keyboard-first, zero-backend browser instrument with physical keycap ergonomics, a persistent paper tape, and live market exchange rates.
-
-> **Live Demo:** [Hugging Face Spaces (`vipin-dev7/OmniCalc-Pro`)](https://huggingface.co/spaces/vipin-dev7/OmniCalc-Pro)
 
 ---
 
@@ -118,7 +115,6 @@ npm run preview        # Serve production build locally on port 4173
 | `omni_calc_sound` | `localStorage` | Mechanical keypad audio toggle (`true` / `false`) |
 | `omni_calc_currencies` | `localStorage` | Cached or custom USD-anchored FX rates |
 | `omni_calc_currency` | `localStorage` | Preferred Financial mode currency (`USD`, `INR`, `EUR`, etc.) |
-| `HF_TOKEN` | GitHub Secret (CI only) | Hugging Face write token used by [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml) |
 
 ---
 
@@ -163,7 +159,6 @@ OmniCalc-Pro/
 │   ├── ISSUE_TEMPLATE/         # Bug report and feature request templates
 │   ├── workflows/
 │   │   ├── ci.yml              # Multi-OS (Ubuntu/macOS/Windows) × Node 22/24 CI + npm audit
-│   │   ├── deploy-hf.yml       # Automated dist/ upload to Hugging Face Spaces
 │   │   └── release.yml         # Tag-triggered GitHub Release archive builder
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── dependabot.yml          # Weekly npm & GitHub Actions dependency updates
