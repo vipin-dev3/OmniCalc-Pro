@@ -194,20 +194,21 @@ export const ProgrammerMode: React.FC = () => {
   const totalBits = WORD_SIZE_BITS[wordSize];
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 flex flex-col gap-3 font-mono">
+    <div className="w-full max-w-4xl mx-auto px-2.5 sm:px-4 flex flex-col gap-3 font-mono">
       {/* Outer Hardware Chassis */}
-      <div className="hardware-chassis p-4 md:p-6 rounded-3xl space-y-4">
+      <div className="hardware-chassis p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl space-y-3 sm:space-y-4">
         {/* Top Multi-Base Multi-Register Display */}
-        <div className="instrument-display p-4 md:p-5 rounded-2xl space-y-3">
+        <div className="instrument-display p-3.5 sm:p-4 md:p-5 rounded-2xl space-y-3">
           {/* Architecture Register Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-color)] text-xs">
             {/* Word Size Radios */}
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(['qword', 'dword', 'word', 'byte'] as WordSize[]).map((size) => (
                 <button
                   key={size}
+                  type="button"
                   onClick={() => handleWordSizeChange(size)}
-                  className={`px-2.5 py-1 rounded-md uppercase font-bold text-[10px] tracking-wider transition-colors border shadow-sm ${
+                  className={`min-h-[36px] px-2.5 py-1 rounded-lg uppercase font-bold text-[10px] tracking-wider transition-colors border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                     wordSize === size
                       ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
                       : 'bg-[var(--chip-bg)] text-[var(--chip-text)] hover:text-[var(--text-primary)] border-[var(--border-color)]'
@@ -219,14 +220,15 @@ export const ProgrammerMode: React.FC = () => {
             </div>
 
             {/* Signed / Unsigned Toggle & ASCII Preview */}
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] text-[var(--accent-primary)] font-bold px-2 py-0.5 rounded bg-black/15 dark:bg-black/40 border border-black/10 dark:border-white/5">
+            <div className="flex items-center gap-1.5 ml-auto">
+              <span className="text-[10px] text-[var(--accent-primary)] font-bold px-2 py-1 rounded-lg bg-black/15 dark:bg-black/40 border border-black/10 dark:border-white/5">
                 {getAsciiPreview()}
               </span>
 
               <button
+                type="button"
                 onClick={() => setIsSigned(!isSigned)}
-                className={`px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider transition-colors border shadow-sm ${
+                className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider transition-colors border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                   isSigned
                     ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
                     : 'bg-[var(--chip-bg)] text-[var(--chip-text)] border-[var(--border-color)] hover:text-[var(--text-primary)]'
@@ -250,15 +252,15 @@ export const ProgrammerMode: React.FC = () => {
               <div
                 key={item.id}
                 onClick={() => handleBaseSelect(item.id)}
-                className={`flex items-center justify-between p-2 md:p-2.5 rounded-xl cursor-pointer transition-all border ${
+                className={`flex items-center justify-between gap-2 p-2 md:p-2.5 rounded-xl cursor-pointer transition-all border ${
                   activeBase === item.id
                     ? 'bg-black/10 dark:bg-white/10 border-[var(--accent-primary)]/60 shadow-sm'
                     : 'bg-black/5 dark:bg-white/5 border-transparent hover:border-[var(--border-color)]'
                 }`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                   <span
-                    className={`text-[10px] font-bold w-10 py-0.5 rounded text-center shrink-0 border shadow-sm ${
+                    className={`text-[10px] font-bold w-10 py-1 rounded text-center shrink-0 border shadow-sm ${
                       activeBase === item.id
                         ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
                         : 'bg-[var(--chip-bg)] text-[var(--chip-text)] border-[var(--border-color)]'
@@ -266,7 +268,7 @@ export const ProgrammerMode: React.FC = () => {
                   >
                     {item.label}
                   </span>
-                  <span className="text-sm md:text-base text-[var(--screen-text)] font-bold tracking-wider truncate">
+                  <span className="text-xs sm:text-sm md:text-base text-[var(--screen-text)] font-bold tracking-wider break-all tabular-nums">
                     {item.id === 'BIN'
                       ? item.val.match(/.{1,4}/g)?.join(' ') || item.val
                       : item.val}
@@ -274,12 +276,14 @@ export const ProgrammerMode: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleCopy(item.val, item.label);
                   }}
+                  aria-label={`Copy ${item.label} value`}
                   title={`Copy ${item.label} value`}
-                  className="p-1 rounded text-[var(--screen-subtext)] hover:text-[var(--screen-text)] transition-colors shrink-0"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[var(--screen-subtext)] hover:text-[var(--screen-text)] transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 >
                   {copiedBase === item.label ? (
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -292,49 +296,55 @@ export const ProgrammerMode: React.FC = () => {
           </div>
         </div>
 
-        {/* Tactile Bit-Grid Field Visualizer */}
+        {/* Tactile Bit-Grid Field Visualizer (8-bit bytes wrap cleanly on mobile) */}
         <div className="p-3 md:p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] space-y-2.5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
             <span className="font-bold text-[var(--accent-primary)] tracking-wider text-[11px]">
               BIT FIELD MATRIX ({totalBits}-BIT REG)
             </span>
             <div className="flex items-center gap-2 text-[10px] font-bold">
               <button
+                type="button"
                 onClick={() => updateCurrentValue(0n)}
-                className="hover:text-[var(--text-primary)] transition-colors"
+                className="min-h-[32px] px-2 rounded-md hover:text-[var(--text-primary)] transition-colors"
               >
                 CLR
               </button>
               <span>•</span>
               <button
+                type="button"
                 onClick={() => handleNot()}
-                className="hover:text-[var(--text-primary)] transition-colors"
+                className="min-h-[32px] px-2 rounded-md hover:text-[var(--text-primary)] transition-colors"
               >
                 INV (NOT)
               </button>
               <span>•</span>
               <button
+                type="button"
                 onClick={() => updateCurrentValue((1n << BigInt(totalBits)) - 1n)}
-                className="hover:text-[var(--text-primary)] transition-colors"
+                className="min-h-[32px] px-2 rounded-md hover:text-[var(--text-primary)] transition-colors"
               >
                 ALL 1s
               </button>
             </div>
           </div>
 
-          {/* Grouped Bit Nibbles */}
-          <div className="flex flex-col gap-1.5 pt-0.5">
-            {Array.from({ length: Math.ceil(totalBits / 16) }).map((_, groupIdx) => {
-              const highBit = totalBits - 1 - groupIdx * 16;
-              const lowBit = Math.max(0, highBit - 15);
+          {/* Byte-grouped Bit Matrix: 1 byte per row on mobile, 2 bytes per row on sm+ */}
+          <div className={`grid grid-cols-1 ${totalBits > 8 ? 'sm:grid-cols-2' : ''} gap-2 pt-0.5`}>
+            {Array.from({ length: Math.ceil(totalBits / 8) }).map((_, byteIdx) => {
+              const highBit = totalBits - 1 - byteIdx * 8;
+              const lowBit = Math.max(0, highBit - 7);
 
               return (
-                <div key={groupIdx} className="flex flex-col gap-1 bg-black/5 dark:bg-black/25 p-2 rounded-xl border border-black/10 dark:border-white/5">
-                  <div className="flex justify-between text-[9px] text-[var(--text-muted)] font-bold px-1">
+                <div
+                  key={byteIdx}
+                  className="flex flex-col gap-1.5 bg-black/5 dark:bg-black/25 p-2 rounded-xl border border-black/10 dark:border-white/5"
+                >
+                  <div className="flex justify-between text-[9px] text-[var(--text-muted)] font-bold px-0.5 tabular-nums">
                     <span>BIT {highBit}</span>
                     <span>BIT {lowBit}</span>
                   </div>
-                  <div className="flex items-center justify-between gap-1 overflow-x-auto scrollbar-none py-0.5">
+                  <div className="grid grid-cols-8 gap-1">
                     {Array.from({ length: highBit - lowBit + 1 }).map((_, i) => {
                       const bitIdx = highBit - i;
                       const isSet = isBitSet(currentVal, bitIdx);
@@ -342,13 +352,15 @@ export const ProgrammerMode: React.FC = () => {
                       return (
                         <button
                           key={bitIdx}
+                          type="button"
                           onClick={() => handleBitToggle(bitIdx)}
+                          aria-label={`Bit ${bitIdx}, value ${isSet ? '1' : '0'}`}
                           title={`Toggle Bit ${bitIdx} (Current: ${isSet ? '1' : '0'})`}
-                          className={`w-6 h-7 rounded-lg flex flex-col items-center justify-center text-[11px] font-bold transition-all border shadow-sm ${
+                          className={`min-h-[38px] sm:min-h-[34px] w-full rounded-lg flex items-center justify-center text-xs font-bold tabular-nums transition-all border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                             isSet
                               ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
                               : 'bg-[var(--chip-bg)] text-[var(--chip-text)] border-[var(--border-color)] hover:border-[var(--border-highlight)]'
-                          } ${bitIdx % 4 === 0 && bitIdx !== lowBit ? 'mr-1.5 border-r border-black/15 dark:border-white/10 pr-0.5' : ''}`}
+                          } ${i === 3 ? 'mr-0.5' : ''}`}
                         >
                           {isSet ? '1' : '0'}
                         </button>
@@ -362,7 +374,7 @@ export const ProgrammerMode: React.FC = () => {
         </div>
 
         {/* Programmer Keypad */}
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
           {/* Bitwise Ops Row 1 */}
           <KeypadButton label="AND" variant="function" onClick={() => handleOp('AND')} />
           <KeypadButton label="OR" variant="function" onClick={() => handleOp('OR')} />

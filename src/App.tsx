@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { CalculatorMode } from './types/calculator';
 import { Header } from './components/layout/Header';
 import { ModeNavigation } from './components/layout/ModeNavigation';
@@ -55,70 +55,72 @@ export const AppContent: React.FC = () => {
   }, [toggleDrawer]);
 
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-[var(--accent-primary)] selection:text-[var(--accent-text)] transition-colors duration-200">
-      {/* Top Precision Header */}
-      <Header onOpenShortcuts={() => setIsShortcutsOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-[100dvh] flex flex-col justify-between overflow-x-clip selection:bg-[var(--accent-primary)] selection:text-[var(--accent-text)] transition-colors duration-200">
+        {/* Top Precision Header */}
+        <Header onOpenShortcuts={() => setIsShortcutsOpen(true)} />
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col items-center py-3 md:py-5">
-        {/* Mode Navigation Switchboard */}
-        <ModeNavigation currentMode={currentMode} onModeChange={setCurrentMode} />
+        {/* Main Content Area */}
+        <main className="flex-1 flex flex-col items-center py-2.5 sm:py-4 md:py-5">
+          {/* Mode Navigation Switchboard (Bottom fixed dock on < md, top machined dock on md+) */}
+          <ModeNavigation currentMode={currentMode} onModeChange={setCurrentMode} />
 
-        {/* Animated Mode Transition Container */}
-        <div className="w-full flex-1 flex flex-col justify-center my-2">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentMode}
-              initial={{ opacity: 0, y: 8, scale: 0.995 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.995 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="w-full flex justify-center"
+          {/* Animated Mode Transition Container */}
+          <div className="w-full flex-1 flex flex-col justify-start md:justify-center my-1.5 md:my-2">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentMode}
+                initial={{ opacity: 0, y: 8, scale: 0.995 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.995 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="w-full flex justify-center"
+              >
+                {currentMode === 'scientific' && <ScientificMode />}
+                {currentMode === 'programmer' && <ProgrammerMode />}
+                {currentMode === 'converter' && <ConverterMode />}
+                {currentMode === 'financial' && <FinancialMode />}
+                {currentMode === 'graphing' && <GraphingMode />}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </main>
+
+        {/* Paper Tape History Drawer (Bottom sheet on < md, right sidebar on md+) */}
+        <HistoryDrawer />
+
+        {/* Keyboard Shortcuts Reference Modal */}
+        <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
+
+        {/* Hardware Telemetry Footer (padded above mobile bottom tab bar) */}
+        <footer className="w-full pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-3 px-4 md:px-6 border-t border-[var(--border-color)] bg-[var(--bg-header)] font-mono text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="flex items-center gap-1.5 font-bold text-[var(--text-secondary)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              OmniCalc Pro
+            </span>
+            <span className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline">IEEE-754 • BigInt64 • MathJS v15</span>
+            <span className="hidden md:inline">• 44.1kHz WebAudio Click</span>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-4">
+            <a
+              href="https://github.com/vipin-dev3/OmniCalc-Pro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 min-h-[36px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
             >
-              {currentMode === 'scientific' && <ScientificMode />}
-              {currentMode === 'programmer' && <ProgrammerMode />}
-              {currentMode === 'converter' && <ConverterMode />}
-              {currentMode === 'financial' && <FinancialMode />}
-              {currentMode === 'graphing' && <GraphingMode />}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </main>
-
-      {/* Paper Tape History Drawer */}
-      <HistoryDrawer />
-
-      {/* Keyboard Shortcuts Reference Modal */}
-      <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
-
-      {/* Hardware Telemetry Footer */}
-      <footer className="w-full py-3 px-6 border-t border-[var(--border-color)] bg-[var(--bg-header)] font-mono text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 font-bold text-[var(--text-secondary)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            OmniCalc Pro
-          </span>
-          <span>•</span>
-          <span className="hidden sm:inline">IEEE-754 • BigInt64 • MathJS v15</span>
-          <span className="hidden md:inline">• 44.1kHz WebAudio Click</span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/vipin-dev3/OmniCalc-Pro"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-          >
-            <Github className="w-3.5 h-3.5" />
-            <span>Source Code</span>
-          </a>
-          <span>•</span>
-          <span className="text-[10px] text-[var(--text-muted)]">
-            Precision Computational Instrument
-          </span>
-        </div>
-      </footer>
-    </div>
+              <Github className="w-3.5 h-3.5" />
+              <span>Source Code</span>
+            </a>
+            <span className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline text-[10px] text-[var(--text-muted)]">
+              Precision Computational Instrument
+            </span>
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
   );
 };

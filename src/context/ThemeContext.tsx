@@ -66,6 +66,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (theme !== 'clean-light') {
       root.classList.add('dark');
     }
+
+    const activeTheme = THEMES.find((t) => t.id === theme);
+    if (activeTheme) {
+      root.style.backgroundColor = activeTheme.bgHex;
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', activeTheme.bgHex);
+      }
+    }
   }, [theme]);
 
   const setTheme = (newTheme: ThemeType) => {

@@ -280,13 +280,14 @@ export const GraphingMode: React.FC = () => {
     drawGraph();
   }, [drawGraph]);
 
-  // Mouse Interaction: Pan and Zoom
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // Unified Mouse + Touch Pointer Interaction: Pan and Coordinate Inspection
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     setIsDragging(true);
     setDragStart({ x: e.clientX, y: e.clientY });
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -308,7 +309,10 @@ export const GraphingMode: React.FC = () => {
     setHoverPoint({ x: mathX, y: mathY });
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     setIsDragging(false);
   };
 
@@ -319,11 +323,11 @@ export const GraphingMode: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 flex flex-col gap-3 font-mono">
+    <div className="w-full max-w-5xl mx-auto px-2.5 sm:px-4 flex flex-col gap-3 font-mono">
       {/* Outer Hardware Chassis */}
-      <div className="hardware-chassis p-4 md:p-6 rounded-3xl space-y-4">
+      <div className="hardware-chassis p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl space-y-3 sm:space-y-4">
         {/* Function Inputs & Presets Ribbon */}
-        <div className="p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] space-y-3">
+        <div className="p-3 sm:p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] pb-2.5">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-[var(--accent-primary)]" />
@@ -332,9 +336,10 @@ export const GraphingMode: React.FC = () => {
               </h3>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
               {/* Presets Dropdown */}
               <select
+                aria-label="Load Formula Preset"
                 onChange={(e) => {
                   if (e.target.value) {
                     updateFunction(functions[0].id, { expression: e.target.value });
@@ -342,7 +347,7 @@ export const GraphingMode: React.FC = () => {
                   }
                 }}
                 defaultValue=""
-                className="p-1.5 rounded-lg bg-[var(--chip-bg)] text-[var(--chip-text)] font-bold border border-[var(--border-color)] text-xs focus:outline-none focus:ring-1 focus:ring-[var(--accent-primary)] cursor-pointer"
+                className="flex-1 min-w-0 w-full sm:w-auto max-w-full sm:flex-initial min-h-[42px] px-2.5 py-1.5 rounded-xl bg-[var(--chip-bg)] text-[var(--chip-text)] font-bold border border-[var(--border-color)] text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
               >
                 <option value="" disabled>
                   Load Formula Preset...
@@ -355,8 +360,9 @@ export const GraphingMode: React.FC = () => {
               </select>
 
               <button
+                type="button"
                 onClick={addFunction}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--key-action)] text-[var(--key-action-text)] text-xs font-bold shadow-sm"
+                className="min-h-[42px] flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--key-action)] text-[var(--key-action-text)] text-xs font-bold shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Curve</span>
@@ -369,27 +375,33 @@ export const GraphingMode: React.FC = () => {
             {functions.map((fn, index) => (
               <div
                 key={fn.id}
-                className="flex items-center gap-2 p-2 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] shadow-inner"
+                className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] shadow-inner"
               >
                 <div
-                  className="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm"
+                  className="w-3 h-3 rounded-full shrink-0 shadow-sm"
                   style={{ backgroundColor: fn.color }}
                 />
-                <span className="text-xs font-bold text-[var(--text-muted)] w-14">
-                  f{index + 1}(x) =
+                <span className="text-xs font-bold text-[var(--text-muted)] shrink-0">
+                  f{index + 1}(x)=
                 </span>
                 <input
                   type="text"
+                  inputMode="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   value={fn.expression}
                   onChange={(e) => updateFunction(fn.id, { expression: e.target.value })}
                   placeholder="e.g. sin(x), x^2, e^x"
-                  className="flex-1 bg-transparent text-sm text-[var(--input-text)] font-bold focus:outline-none"
+                  className="flex-1 min-w-0 min-h-[38px] bg-transparent text-base sm:text-sm text-[var(--input-text)] font-bold focus:outline-none"
                 />
 
                 {/* Visible Toggle */}
                 <button
+                  type="button"
                   onClick={() => updateFunction(fn.id, { visible: !fn.visible })}
-                  className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                  aria-label={fn.visible ? 'Hide curve' : 'Show curve'}
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                   title={fn.visible ? 'Hide Curve' : 'Show Curve'}
                 >
                   {fn.visible ? <Eye className="w-4 h-4 text-[var(--accent-primary)]" /> : <EyeOff className="w-4 h-4 opacity-40" />}
@@ -398,8 +410,10 @@ export const GraphingMode: React.FC = () => {
                 {/* Remove */}
                 {functions.length > 1 && (
                   <button
+                    type="button"
                     onClick={() => removeFunction(fn.id)}
-                    className="p-1 rounded text-[var(--text-muted)] hover:text-rose-500 transition-colors"
+                    aria-label="Remove function"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-rose-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                     title="Remove function"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -414,45 +428,51 @@ export const GraphingMode: React.FC = () => {
         <div className="relative rounded-2xl overflow-hidden border border-[var(--border-color)] shadow-2xl bg-[#06080d]">
           <canvas
             ref={canvasRef}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
             onWheel={handleWheel}
-            className="w-full h-[400px] md:h-[460px] cursor-crosshair block"
+            className="w-full h-[300px] sm:h-[380px] md:h-[460px] cursor-crosshair touch-none block"
           />
 
-          {/* Floating On-Canvas Workstation HUD */}
-          <div className="absolute top-3 right-3 flex items-center gap-1.5 p-1 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 shadow-lg">
+          {/* Floating On-Canvas Workstation HUD (44px touch targets) */}
+          <div className="absolute top-2.5 right-2.5 flex items-center gap-1 p-1 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 shadow-lg">
             <button
+              type="button"
               onClick={() => handleZoom(1.2)}
+              aria-label="Zoom In"
               title="Zoom In (+)"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomIn className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             </button>
             <button
+              type="button"
               onClick={() => handleZoom(0.8)}
+              aria-label="Zoom Out"
               title="Zoom Out (−)"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             >
-              <ZoomOut className="w-3.5 h-3.5" />
+              <ZoomOut className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             </button>
             <button
+              type="button"
               onClick={handleReset}
+              aria-label="Reset View to Origin"
               title="Reset View to Origin (0,0)"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             </button>
           </div>
 
           {/* Bottom Telemetry HUD */}
-          <div className="absolute bottom-3 left-3 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-slate-400">
-            <span>SCALE: {scale.toFixed(1)} px/unit</span>
-            <span>•</span>
-            <span>CENTER: ({centerX.toFixed(2)}, {centerY.toFixed(2)})</span>
-            <span>•</span>
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto flex flex-wrap items-center gap-x-2.5 gap-y-0.5 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 text-[10px] text-slate-300 tabular-nums">
+            <span>SCALE: {scale.toFixed(1)} px/u</span>
+            <span className="opacity-50">•</span>
+            <span>CENTER: ({centerX.toFixed(1)}, {centerY.toFixed(1)})</span>
+            <span className="hidden sm:inline opacity-50">•</span>
             <span className="hidden sm:inline">Drag to pan • Scroll to zoom</span>
           </div>
         </div>

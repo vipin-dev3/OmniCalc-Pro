@@ -298,16 +298,17 @@ export const ConverterMode: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 flex flex-col gap-3 font-mono">
+    <div className="w-full max-w-4xl mx-auto px-2.5 sm:px-4 flex flex-col gap-3 font-mono">
       {/* Outer Hardware Chassis */}
-      <div className="hardware-chassis p-4 md:p-6 rounded-3xl space-y-4">
+      <div className="hardware-chassis p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl space-y-3 sm:space-y-4">
         {/* Category Dock */}
-        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--dock-bg)] border border-[var(--dock-border)] overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--dock-bg)] border border-[var(--dock-border)] overflow-x-auto scroll-strip">
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => handleCategoryChange(cat.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                 category === cat.id
                   ? 'bg-[var(--dock-active-bg)] text-[var(--accent-primary)] border border-[var(--border-highlight)] shadow-sm'
                   : 'text-[var(--dock-item-text)] hover:text-[var(--text-primary)]'
@@ -323,9 +324,9 @@ export const ConverterMode: React.FC = () => {
 
         {/* Currency Quick-Pair Shortcuts (Shown when in Currency Mode) */}
         {category === 'currency' && (
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5 text-xs">
+          <div className="flex items-center gap-2 overflow-x-auto scroll-strip py-0.5 text-xs">
             <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider shrink-0">
-              Popular Forex Pairs:
+              Pairs:
             </span>
             {[
               { from: 'USD', to: 'INR', label: '$ USD ⇄ ₹ INR' },
@@ -337,8 +338,9 @@ export const ConverterMode: React.FC = () => {
             ].map((pair, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleSelectCurrencyPair(pair.from, pair.to)}
-                className={`px-2.5 py-1 rounded-lg font-bold border transition-colors whitespace-nowrap text-[11px] ${
+                className={`min-h-[38px] px-2.5 py-1.5 rounded-lg font-bold border transition-colors whitespace-nowrap text-[11px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                   fromCurrency === pair.from && toCurrency === pair.to
                     ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)] shadow-sm'
                     : 'bg-[var(--chip-bg)] text-[var(--chip-text)] border-[var(--border-color)] hover:border-[var(--border-highlight)]'
@@ -351,77 +353,81 @@ export const ConverterMode: React.FC = () => {
         )}
 
         {/* Metrology & Conversion Instrument Display */}
-        <div className="instrument-display p-5 md:p-6 rounded-2xl space-y-5">
+        <div className="instrument-display p-3.5 sm:p-5 md:p-6 rounded-2xl space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-color)] pb-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--screen-text)]">
                 {categories.find((c) => c.id === category)?.label} Engine
               </span>
-              <span className="text-[10px] text-[var(--accent-primary)] bg-[var(--dock-bg)] font-bold px-2 py-0.5 rounded border border-[var(--border-color)]">
+              <span className="text-[10px] text-[var(--accent-primary)] bg-[var(--dock-bg)] font-bold px-2 py-0.5 rounded border border-[var(--border-color)] tabular-nums">
                 {unitRelationPreview}
               </span>
             </div>
 
             {category === 'currency' && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {/* Live Real-Time Status indicator */}
                 <div
                   title={lastUpdated ? `Live rate timestamp: ${lastUpdated}` : 'Live Real-Time Market Feed'}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--dock-bg)] text-[10px] font-bold text-[var(--screen-subtext)] border border-[var(--border-color)] shadow-sm"
+                  className="min-h-[38px] flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--dock-bg)] text-[10px] font-bold text-[var(--screen-subtext)] border border-[var(--border-color)] shadow-sm"
                 >
                   <span className={`w-2 h-2 rounded-full ${isSyncing ? 'bg-amber-400 animate-ping' : 'bg-emerald-500 animate-pulse'}`} />
-                  <span className="hidden sm:inline">
+                  <span>
                     {isSyncing ? 'Fetching...' : lastUpdated ? 'Live Feed' : 'Real-Time FX'}
                   </span>
                 </div>
 
                 {/* Sync Live Rates Button */}
                 <button
+                  type="button"
                   onClick={() => handleSyncLiveRates(true)}
                   disabled={isSyncing}
                   title="Update with latest live real-time market exchange rates"
-                  className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--chip-bg)] text-[var(--accent-primary)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-colors shadow-sm disabled:opacity-50"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-[var(--chip-bg)] text-[var(--accent-primary)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-colors shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-                  <span>{isSyncing ? 'Updating...' : 'Sync Live Rates'}</span>
+                  <span>{isSyncing ? 'Updating...' : 'Sync Live'}</span>
                 </button>
 
                 {/* Adjust Custom Rates Button */}
                 <button
+                  type="button"
                   onClick={() => {
                     setTempRates(currencyRates);
                     setIsEditRatesOpen(true);
                   }}
                   title="Manually inspect or override exchange rates"
-                  className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--chip-bg)] text-[var(--chip-text)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-colors shadow-sm"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-[var(--chip-bg)] text-[var(--chip-text)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 >
                   <Edit3 className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                  <span className="hidden sm:inline">Adjust Rates</span>
+                  <span>Adjust Rates</span>
                 </button>
               </div>
             )}
           </div>
 
           {/* Interactive Conversion Flow */}
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-4">
             {/* SOURCE INPUT */}
-            <div className="space-y-2 p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] shadow-inner">
+            <div className="space-y-2 p-3.5 sm:p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] shadow-inner">
               <div className="flex items-center justify-between text-xs text-[var(--dock-item-text)] font-semibold">
                 <span className="font-bold">INPUT VALUE</span>
                 <span className="text-[10px]">SOURCE UNIT</span>
               </div>
               <input
                 type="number"
+                inputMode="decimal"
+                autoComplete="off"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Enter value"
-                className="w-full text-2xl md:text-3xl font-bold bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] p-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+                className="w-full min-h-[48px] text-2xl md:text-3xl font-bold tabular-nums bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
               />
               {category === 'currency' ? (
                 <select
                   value={fromCurrency}
                   onChange={(e) => setFromCurrency(e.target.value)}
-                  className="w-full mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
+                  className="w-full min-h-[44px] mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
                 >
                   {currencyRates.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -433,7 +439,7 @@ export const ConverterMode: React.FC = () => {
                 <select
                   value={fromUnitId}
                   onChange={(e) => setFromUnitId(e.target.value)}
-                  className="w-full mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
+                  className="w-full min-h-[44px] mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
                 >
                   {UNIT_DEFINITIONS[category].map((u) => (
                     <option key={u.id} value={u.id}>
@@ -447,31 +453,34 @@ export const ConverterMode: React.FC = () => {
             {/* SWAP BUTTON */}
             <div className="flex justify-center">
               <button
+                type="button"
                 onClick={handleSwap}
+                aria-label="Swap source and target units"
                 title="Swap Units"
-                className="p-3.5 rounded-full bg-[var(--key-action)] text-[var(--key-action-text)] shadow-lg keycap-3d active:scale-95"
+                className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full bg-[var(--key-action)] text-[var(--key-action-text)] shadow-lg keycap-3d active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               >
                 <ArrowLeftRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* TARGET RESULT */}
-            <div className="space-y-2 p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] shadow-inner">
+            <div className="space-y-2 p-3.5 sm:p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] shadow-inner">
               <div className="flex items-center justify-between text-xs text-[var(--dock-item-text)] font-semibold">
                 <span className="font-bold">CONVERTED RESULT</span>
                 <button
+                  type="button"
                   onClick={handleCopy}
                   title="Copy result"
-                  className="flex items-center gap-1 text-[11px] font-bold text-[var(--accent-primary)] hover:underline"
+                  className="min-h-[36px] px-2 flex items-center gap-1 text-[11px] font-bold text-[var(--accent-primary)] hover:underline rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 >
-                  {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
               <div
                 onClick={handleCopy}
                 title="Click to copy"
-                className="text-2xl md:text-3xl font-extrabold text-[var(--accent-primary)] bg-[var(--input-bg)] border border-[var(--input-border)] p-2 rounded-xl break-all cursor-pointer hover:opacity-90 shadow-inner"
+                className="min-h-[48px] flex items-center text-2xl md:text-3xl font-extrabold tabular-nums text-[var(--accent-primary)] bg-[var(--input-bg)] border border-[var(--input-border)] p-2.5 rounded-xl break-all cursor-pointer hover:opacity-90 shadow-inner"
               >
                 {convertedValue}
               </div>
@@ -479,7 +488,7 @@ export const ConverterMode: React.FC = () => {
                 <select
                   value={toCurrency}
                   onChange={(e) => setToCurrency(e.target.value)}
-                  className="w-full mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
+                  className="w-full min-h-[44px] mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
                 >
                   {currencyRates.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -491,7 +500,7 @@ export const ConverterMode: React.FC = () => {
                 <select
                   value={toUnitId}
                   onChange={(e) => setToUnitId(e.target.value)}
-                  className="w-full mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
+                  className="w-full min-h-[44px] mt-2 p-2.5 rounded-xl bg-[var(--input-bg)] text-[var(--input-text)] border border-[var(--input-border)] text-base sm:text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] cursor-pointer"
                 >
                   {UNIT_DEFINITIONS[category].map((u) => (
                     <option key={u.id} value={u.id}>
@@ -505,50 +514,56 @@ export const ConverterMode: React.FC = () => {
         </div>
 
         {/* Quick Reference Metrology Matrix */}
-        <div className="p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] space-y-2.5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-[var(--dock-bg)] border border-[var(--border-color)] space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-[var(--text-muted)]">
             <span className="font-bold uppercase tracking-wider text-[var(--text-primary)] text-[10px]">
               Instant Relative Table ({category.toUpperCase()})
             </span>
-            <span className="text-[10px] opacity-75">Click any card to select target</span>
+            <span className="text-[10px] opacity-75">Tap any card to select target</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
             {allConversions.map((conv) => (
-              <div
+              <button
                 key={conv.id}
+                type="button"
                 onClick={() => {
                   if (category === 'currency') setToCurrency(conv.id);
                   else setToUnitId(conv.id);
                 }}
-                className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--input-bg)] hover:bg-[var(--chip-bg)] border border-[var(--border-color)] cursor-pointer transition-colors group shadow-sm"
+                className="min-h-[52px] text-left flex items-center justify-between p-2.5 rounded-xl bg-[var(--input-bg)] hover:bg-[var(--chip-bg)] border border-[var(--border-color)] cursor-pointer transition-colors group shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               >
                 <div className="min-w-0 pr-2">
                   <div className="text-[10px] text-[var(--text-muted)] truncate group-hover:text-[var(--text-secondary)] font-semibold">
                     {conv.name}
                   </div>
-                  <div className="text-sm font-bold text-[var(--input-text)] truncate">
+                  <div className="text-sm font-bold text-[var(--input-text)] truncate tabular-nums">
                     {conv.value}
                   </div>
                 </div>
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[var(--chip-bg)] text-[var(--accent-primary)] border border-[var(--border-color)] shrink-0">
                   {conv.symbol}
                 </span>
-              </div>
+              </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Editable Rates Modal */}
+      {/* Editable Rates Modal (Bottom sheet on mobile) */}
       {isEditRatesOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setIsEditRatesOpen(false)}
           />
-          <div className="relative w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-highlight)] rounded-3xl p-6 shadow-2xl z-10 text-[var(--text-primary)] max-h-[85vh] flex flex-col hardware-chassis">
-            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Currency Exchange Matrix"
+            className="relative w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-highlight)] rounded-t-3xl sm:rounded-3xl p-4 sm:p-6 pb-safe sm:pb-6 shadow-2xl z-10 text-[var(--text-primary)] max-h-[88dvh] flex flex-col hardware-chassis"
+          >
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-color)]">
               <div>
                 <h3 className="text-base font-bold mb-0.5">Currency Exchange Matrix</h3>
                 <p className="text-xs text-[var(--text-muted)]">
@@ -556,6 +571,7 @@ export const ConverterMode: React.FC = () => {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={async () => {
                   setIsSyncing(true);
                   const result = await fetchLiveExchangeRates(tempRates);
@@ -567,31 +583,32 @@ export const ConverterMode: React.FC = () => {
                 }}
                 disabled={isSyncing}
                 title="Fetch live market exchange rates now"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--dock-bg)] text-[var(--accent-primary)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] text-xs font-bold transition-colors shadow-sm disabled:opacity-50"
+                className="min-h-[40px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--dock-bg)] text-[var(--accent-primary)] border border-[var(--border-color)] hover:border-[var(--border-highlight)] text-xs font-bold transition-colors shadow-sm disabled:opacity-50 shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
                 <span>{isSyncing ? 'Fetching...' : 'Fetch Live'}</span>
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
+            <div className="flex-1 overflow-y-auto space-y-2 pr-1 mt-3">
               {tempRates.map((rate, idx) => (
                 <div
                   key={rate.code}
-                  className="flex items-center justify-between p-2 rounded-xl bg-[var(--dock-bg)] border border-[var(--border-color)]"
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--dock-bg)] border border-[var(--border-color)]"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[var(--accent-primary)] w-10">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xs font-bold text-[var(--accent-primary)] w-10 shrink-0">
                       {rate.code}
                     </span>
-                    <span className="text-[11px] text-[var(--text-primary)] font-semibold truncate max-w-[120px]">
+                    <span className="text-[11px] text-[var(--text-primary)] font-semibold truncate">
                       {rate.name}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-[var(--text-muted)] font-bold">1 USD =</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[10px] text-[var(--text-muted)] font-bold hidden sm:inline">1 USD =</span>
                     <input
                       type="number"
+                      inputMode="decimal"
                       step="0.01"
                       value={rate.ratePerUSD}
                       onChange={(e) => {
@@ -600,7 +617,7 @@ export const ConverterMode: React.FC = () => {
                         copy[idx].ratePerUSD = val;
                         setTempRates(copy);
                       }}
-                      className="w-24 px-2 py-1 rounded bg-[var(--input-bg)] border border-[var(--input-border)] font-mono text-xs text-right text-[var(--input-text)] font-bold focus:outline-none focus:ring-1 focus:ring-[var(--accent-primary)]"
+                      className="w-24 min-h-[40px] px-2.5 py-1 rounded-lg bg-[var(--input-bg)] border border-[var(--input-border)] font-mono text-base sm:text-xs text-right text-[var(--input-text)] font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
                     />
                   </div>
                 </div>
@@ -609,8 +626,9 @@ export const ConverterMode: React.FC = () => {
 
             <div className="flex items-center justify-between pt-4 mt-4 border-t border-[var(--border-color)]">
               <button
+                type="button"
                 onClick={handleResetRates}
-                className="flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] font-semibold"
+                className="min-h-[44px] flex items-center gap-1.5 px-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] font-semibold"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -618,14 +636,16 @@ export const ConverterMode: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setIsEditRatesOpen(false)}
-                  className="px-3 py-1.5 rounded-xl bg-[var(--chip-bg)] text-xs text-[var(--chip-text)] font-bold hover:opacity-80"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[var(--chip-bg)] text-xs text-[var(--chip-text)] font-bold hover:opacity-80"
                 >
                   Cancel
                 </button>
                 <button
+                  type="button"
                   onClick={handleSaveRates}
-                  className="px-4 py-1.5 rounded-xl bg-[var(--key-action)] text-[var(--key-action-text)] text-xs font-bold shadow-md"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[var(--key-action)] text-[var(--key-action-text)] text-xs font-bold shadow-md"
                 >
                   Save Rates
                 </button>

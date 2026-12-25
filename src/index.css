@@ -284,16 +284,57 @@
   }
 }
 
+html {
+  background-color: var(--bg-main);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
-  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   background-image: 
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.02) 0%, transparent 60%),
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.015) 1px, transparent 0);
   background-size: 100% 100%, 24px 24px;
+}
+
+/* Smooth horizontal scrolling for intentional scroll strips */
+.scroll-strip {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fluid typography helpers */
+.fluid-result {
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+.fluid-expression {
+  font-size: clamp(1.0625rem, 3.2vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding utilities */
+.pt-safe {
+  padding-top: calc(0.625rem + env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Custom sleek scrollbar */
@@ -354,14 +395,17 @@ body {
 .keycap-3d {
   position: relative;
   box-shadow: 0 3px 0 var(--key-shadow), 0 4px 6px rgba(0, 0, 0, 0.25);
-  transition: all 0.08s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.08s ease, box-shadow 0.08s ease;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+  touch-action: manipulation;
 }
 
-.keycap-3d:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--key-shadow), 0 6px 10px rgba(0, 0, 0, 0.3);
+@media (hover: hover) {
+  .keycap-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 var(--key-shadow), 0 6px 10px rgba(0, 0, 0, 0.3);
+  }
 }
 
 .keycap-3d:active {
@@ -375,4 +419,19 @@ body {
   background: var(--dock-bg);
   border: 1px solid var(--dock-border);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .keycap-3d:hover,
+  .keycap-3d:active {
+    transform: none !important;
+  }
 }
