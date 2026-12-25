@@ -35,7 +35,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] md:bottom-6 inset-x-3 md:inset-x-auto md:right-6 z-50 flex flex-col items-end gap-2 pointer-events-none font-mono">
+      <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:bottom-16 inset-x-3 md:inset-x-auto md:right-6 z-50 flex flex-col items-end gap-2 pointer-events-none font-mono">
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div

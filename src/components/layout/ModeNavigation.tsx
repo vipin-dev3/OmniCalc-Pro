@@ -29,9 +29,9 @@ export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onM
   return (
     <nav
       aria-label="Calculator Modes"
-      className="fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border-color)] bg-[var(--bg-header)] backdrop-blur-xl px-1.5 pt-1.5 pb-safe md:static md:w-full md:max-w-5xl md:mx-auto md:px-4 md:my-2 md:pt-0 md:pb-0 md:bg-transparent md:border-0 md:backdrop-blur-none"
+      className="w-full max-w-5xl mx-auto px-2 sm:px-4 mb-2.5 sm:mb-3 md:my-2"
     >
-      <div className="grid grid-cols-5 gap-1 md:flex md:items-center md:justify-center md:gap-1 lg:gap-1.5 md:p-1.5 md:rounded-2xl md:machined-dock">
+      <div className="grid grid-cols-5 gap-1 p-1 sm:p-1.5 rounded-2xl machined-dock md:flex md:items-center md:justify-center md:gap-1 lg:gap-1.5">
         {MODES.map((mode) => {
           const Icon = mode.icon;
           const isActive = currentMode === mode.id;

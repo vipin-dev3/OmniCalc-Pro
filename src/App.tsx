@@ -62,7 +62,7 @@ export const AppContent: React.FC = () => {
 
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col items-center py-2.5 sm:py-4 md:py-5">
-          {/* Mode Navigation Switchboard (Bottom fixed dock on < md, top machined dock on md+) */}
+          {/* Mode Navigation Switchboard (Top machined dock across all viewports, clear of bottom overlays) */}
           <ModeNavigation currentMode={currentMode} onModeChange={setCurrentMode} />
 
           {/* Animated Mode Transition Container */}
@@ -92,8 +92,8 @@ export const AppContent: React.FC = () => {
         {/* Keyboard Shortcuts Reference Modal */}
         <ShortcutsModal isOpen={isShortcutsOpen} onClose={() => setIsShortcutsOpen(false)} />
 
-        {/* Hardware Telemetry Footer (padded above mobile bottom tab bar) */}
-        <footer className="w-full pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-3 px-4 md:px-6 border-t border-[var(--border-color)] bg-[var(--bg-header)] font-mono text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2">
+        {/* Hardware Telemetry Footer (extra bottom clearance for hosting badges / safe area) */}
+        <footer className="w-full pt-3 pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:pb-4 md:pb-3 px-4 md:px-6 border-t border-[var(--border-color)] bg-[var(--bg-header)] font-mono text-[11px] text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-1.5 font-bold text-[var(--text-secondary)]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
